@@ -24,6 +24,21 @@
 
 Порядок обмена пакетами (в терминах RADIUS протокола)
 
-| **шаг** | **пакет** | **цель** | **-** | **цель** | **атрибуты** | **примечания** | |:--------|:----------|:---------|:------|:---------|:-------------|:---------------| | **_авторизация_** | | | | | | | | 1 | auth-request | pppd | > | radius | username, userpassword | запрос на существоание юзера в базе| | 2 | auth-accept/auth-reject | pppd | < | radius | yes or no | есть/нет | | **_получение reply пакета/отлуп_** | | | | | | | | 3 | auth-reply | pppd | < | radius | traffic limit, time limit | ответ | | **_работа на линии_** | | | | | | | | 5 | acct-start | pppd | > | radius | current datetime, username, session id | старт сессии | | 6 | acct-alive | pppd | > | radius | current datetime, session id, traffic | обновление данных сессии | | ... | acct-alive | ppd | > | radius | ... | повторение с заданным периодом | | 7 | acct-stop | pppd | > | radius | current datetime, traffic | стоп сессии | | **_отлуп_** | | | | | | |
+| Tables   |      Are      |  Cool |
+|----------|:-------------:|------:|
+| col 1 is |  left-aligned | $1600 |
+| col 2 is |    centered   |   $12 |
+| col 3 is | right-aligned |    $1 |
+
+| **шаг** | **пакет** | **цель** | **-** | **цель** | **атрибуты** | **примечания** |
+|:--------|:----------|:---------|:------|:---------|:-------------|:---------------|
+| **_авторизация_** | |          |       |          |              |                |
+| 1    | auth-request | pppd     | >     | radius   | username, userpassword | запрос на существоание юзера в базе |
+| 2 | auth-accept/auth-reject | pppd | < | radius   | yes or no    | есть/нет       |
+| **_получение reply пакета/отлуп_** | | | | | | |
+| 3 | auth-reply | pppd | < | radius | traffic limit, time limit | ответ | | **_работа на линии_** | | | | | | |
+| 5 | acct-start | pppd | > | radius | current datetime, username, session id | старт сессии |
+| 6 | acct-alive | pppd | > | radius | current datetime, session id, traffic | обновление данных сессии | | ... | acct-alive | ppd | > | radius | ... | повторение с заданным периодом |
+| 7 | acct-stop | pppd | > | radius | current datetime, traffic | стоп сессии | | **_отлуп_** | | | | | | |
 
 [CakeBaseInstall << ] [CakeBaseInstall < ] [CakeToc В начало ] [CakeInstallHowto > ] [InstallPostgresToc >> ]
