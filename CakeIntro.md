@@ -1,6 +1,6 @@
 [CakeBaseInstall << ] [CakeBaseInstall < ] [CakeToc В начало ] [CakeInstallHowto > ] [InstallPostgresToc >> ]
 
-Состав системы
+## Состав системы
 
 Система состоит из нескольких независимых модулей:
 
@@ -9,7 +9,7 @@
 * **FreeRADIUS** - RADIUS сервер. Обеспечивает AAA (Authorization, Authentication, and Accounting).
 * **PostgreSQL** - сервер СУБД. Обеспечивает хранение аккаунтов, информации о траффике, содержит необходимую бизнес-логику для учёта потребляемого траффика и ограничения доступа в интернет.
 
-Механизм соединения
+## Механизм соединения
 
 1.  На стороне клиента создаем VPN подключение.
 2.  Далее при попытке подключения клиента к серверу **pptpd** создает **GRE туннель** и передает поток из него **pppd**.
@@ -22,23 +22,20 @@
 9.  Сессия завершается при разрыве соединения **пользователем** или **pppd** при превышении установленных лимитов.
 10.  После закрытия сессии **pppd** отсылает **RADIUS серверу** пакет о завершении сессии.
 
-Порядок обмена пакетами (в терминах RADIUS протокола)
-
-| Tables   |      Are      |  Cool |
-|----------|:-------------:|------:|
-| col 1 is |  left-aligned | $1600 |
-| col 2 is |    centered   |   $12 |
-| col 3 is | right-aligned |    $1 |
+### Порядок обмена пакетами (в терминах RADIUS протокола)
 
 | **шаг** | **пакет** | **цель** | **-** | **цель** | **атрибуты** | **примечания** |
 |:--------|:----------|:---------|:------|:---------|:-------------|:---------------|
-| **_авторизация_** | |          |       |          |              |                |
-| 1    | auth-request | pppd     | >     | radius   | username, userpassword | запрос на существоание юзера в базе |
+| * | **авторизация** |
+| 1 | auth-request    | pppd     | >     | radius   | username, userpassword | запрос на существоание юзера в базе |
 | 2 | auth-accept/auth-reject | pppd | < | radius   | yes or no    | есть/нет       |
-| **_получение reply пакета/отлуп_** | | | | | | |
-| 3 | auth-reply | pppd | < | radius | traffic limit, time limit | ответ | | **_работа на линии_** | | | | | | |
+| * | **получение reply пакета/отлуп** |
+| 3 | auth-reply | pppd | < | radius | traffic limit, time limit | ответ |
+| * | **_работа на линии_** |
 | 5 | acct-start | pppd | > | radius | current datetime, username, session id | старт сессии |
-| 6 | acct-alive | pppd | > | radius | current datetime, session id, traffic | обновление данных сессии | | ... | acct-alive | ppd | > | radius | ... | повторение с заданным периодом |
-| 7 | acct-stop | pppd | > | radius | current datetime, traffic | стоп сессии | | **_отлуп_** | | | | | | |
+| 6 | acct-alive | pppd | > | radius | current datetime, session id, traffic | обновление данных сессии |
+| ... | acct-alive | pppd | > | radius | ... | повторение с заданным периодом |
+| n | acct-stop | pppd | > | radius | current datetime, traffic | стоп сессии |
+| * | **_отлуп_** |
 
 [CakeBaseInstall << ] [CakeBaseInstall < ] [CakeToc В начало ] [CakeInstallHowto > ] [InstallPostgresToc >> ]
