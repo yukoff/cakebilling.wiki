@@ -1,4 +1,4 @@
-<< < [CakeToc В начало ] [annonce > ] [annonce >> ]
+[[<< В начало|Home]] [[Announcement >|Announcement]] [[Announcement >>|Announcement]]
 
 Вводная часть
 
@@ -13,4 +13,5 @@
 Установка ppp+pptpd
 Установка Resin
 Установка web-app администраторского интерфейса
-<< < [CakeToc В начало ] [annonce > ] [annonce >> ]
+
+[[<< В начало|Home]] [[Announcement >|Announcement]] [[Announcement >>|Announcement]]
