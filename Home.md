@@ -1,4 +1,4 @@
-[[<< В начало|Home]] [[Announcement >|Announcement]] [[Announcement >>|Announcement]]
+[[&laquo; В начало|Home]] [[Announcement &gt;|Announcement]] [[Announcement &raquo;|Announcement]]
 
 Вводная часть
 
@@ -14,4 +14,4 @@
 Установка Resin
 Установка web-app администраторского интерфейса
 
-[[<< В начало|Home]] [[Announcement >|Announcement]] [[Announcement >>|Announcement]]
+[[&laquo; В начало|Home]] [[Announcement &gt;|Announcement]] [[Announcement &raquo;|Announcement]]
