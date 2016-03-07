@@ -1,6 +1,6 @@
 [[&laquo; В начало|Home]] [[Announcement &gt;|Announcement]] [[Announcement &raquo;|Announcement]]
 
-![Cake Billing Logo](images/logo.png) Вводная часть
+![Cake Billing Logo](wiki/images/logo.png) Вводная часть
 
 Анонс, введение, возможности
 Что необходимо для установки
